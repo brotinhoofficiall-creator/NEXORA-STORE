@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Everything Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #242938}
+.logo{font-size:27px;font-weight:900;color:#62eaff}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 17px;background:#62eaff;color:#080b12;font-weight:bold}
+.hero{padding:55px 7%;background:linear-gradient(120deg,#111b30,#090b12)}
+.hero h1{font-size:42px;margin:10px 0}
+.hero p{color:#aab5ca}
+.search{margin:22px 0;width:100%;padding:15px;border-radius:10px;border:1px solid #30394d;background:#151a27;color:white}
+.categories{display:flex;gap:10px;flex-wrap:wrap;padding:20px 6%}
+.categories button{background:#1b2435;color:white}
+.categories button.active{background:#62eaff;color:#090b12}
+h2{padding:0 6%}
+.products{padding:10px 6% 50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px}
+.card{background:#151a27;border:1px solid #293247;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:140px;object-fit:cover;background:#20283b}
+.info{padding:13px}
+.info p{color:#9daac1;font-size:13px}
+.price{font-size:19px;color:#62eaff;font-weight:bold}
+.card button{width:100%;margin-top:10px}
+footer{text-align:center;padding:30px;color:#9daac1;border-top:1px solid #252c3c}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NEXORA.</div>
+  <button onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <p>WELCOME TO NEXORA</p>
+  <h1>Everything you need.<br>One place.</h1>
+  <p>Explore electronics, fashion, gaming and more.</p>
+  <input class="search" id="search" placeholder="🔍 Search products..." oninput="render()">
+</section>
+
+<nav class="categories" id="categories"></nav>
+
+<h2>Explore Products</h2>
+<div class="products" id="products"></div>
+
+<footer>
+  <h2>NEXORA.</h2>
+  <p>Your next shopping destination.</p>
+  <p>Demo store — products and prices are examples.</p>
+</footer>
+
+<script>
+const items=[
+ {name:"Wireless Headphones",cat:"Electronics",price:2500,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",desc:"Enjoy your music anywhere."},
+ {name:"Smart Watch",cat:"Electronics",price:4200,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",desc:"A smart everyday companion."},
+ {name:"Gaming Controller",cat:"Gaming",price:3500,img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=500",desc:"Make gaming more exciting."},
+ {name:"Sneakers",cat:"Fashion",price:5000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",desc:"Casual everyday footwear."},
+ {name:"Backpack",cat:"Fashion",price:2800,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",desc:"Carry your essentials."},
+ {name:"Desk Lamp",cat:"Home",price:1800,img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500",desc:"A simple addition to your desk."},
+ {name:"Keyboard",cat:"Gaming",price:3200,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",desc:"A keyboard for your setup."},
+ {name:"Sunglasses",cat:"Accessories",price:1500,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",desc:"A stylish accessory."}
+];
+
+let category="All";
+let cart=[];
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=items.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=filtered.map((p)=>{
+  const i=items.indexOf(p);
+  return `<article class="card">
+   <img src="${p.img}" alt="${p.name}">
+   <div class="info">
+    <small>${p.cat}</small>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <div class="price">Rs. ${p.price.toLocaleString("en-PK")}</div>
+    <button onclick="add(${i})">Add to cart</button>
+   </div>
+  </article>`;
+ }).join("")||"<p>No products found.</p>";
+}
+
+function categories(){
+ const cats=["All","Electronics","Fashion","Gaming","Home","Accessories"];
+ document.getElementById("categories").innerHTML=cats.map(c=>
+ `<button class="${category===c?'active':''}" onclick="category='${c}';categories();render()">${c}</button>`
+ ).join("");
+}
+
+function add(i){
+ cart.push(items[i]);
+ document.getElementById("count").textContent=cart.length;
+}
+
+function showCart(){
+ if(!cart.length){alert("Your cart is empty!");return;}
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+ alert("YOUR CART\n\n"+cart.map(p=>p.name+" - Rs. "+p.price).join("\n")+"\n\nTotal: Rs. "+total.toLocaleString("en-PK")+"\n\nDemo only. No order has been placed.");
+}
+
+categories();
+render();
+</script>
+</body>
+</html>
